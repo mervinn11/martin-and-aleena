@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Martin & Aleena · 23 January 2027</title>
+<meta name="theme-color" content="#fcf6e9"><meta name="description" content="Join Martin Mathew and Aleena Mary Thomas for their wedding in Pulincunnoo on Saturday, 23 January 2027.">
+<link rel="preload" href="script.ttf" as="font" crossorigin>
+<style>
+@font-face{font-family:Pen;src:url(script.ttf)}
+@font-face{font-family:Book;src:url(CormorantGaramond_400Regular.ttf)}
+@font-face{font-family:Book;font-style:italic;src:url(CormorantGaramond_400Regular_Italic.ttf)}
+*{box-sizing:border-box}
+:root{--ink:#533b22;--gold:#906021;--paper:#fffaf0}
+body{margin:0;color:var(--ink);background:var(--paper);text-align:center;font:clamp(20px,1.7vw,25px)/1.35 Book,Georgia,serif}
+h1,h2,h3,p,blockquote{font-weight:400;margin:0}
+h1,h2,.pen{font:400 clamp(60px,7vw,108px)/1.15 Pen,cursive;color:var(--gold)}
+small,time,.cap,a,button{font:400 clamp(11px,1vw,15px)/1.6 Georgia,serif;letter-spacing:.23em;text-transform:uppercase}
+a,button{display:inline-block;cursor:pointer;color:inherit;border:0;background:none;text-decoration:none;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid #704510;outline-offset:5px}
+#film{height:690svh}
+#stage{position:sticky;top:0;height:100svh;overflow:hidden;background:linear-gradient(#fffcf644,#fffdf655),url(stationery.webp) center/100% 100%}
+.scene,.full{position:absolute;inset:0;display:grid;place-items:center;align-content:center}
+.scene{opacity:0;pointer-events:none}
+#cover{opacity:1;pointer-events:auto;gap:clamp(20px,4.3svh,55px)}
+#cover h1{font-size:min(8.7svh,13vw);line-height:1.15;margin-top:1.4svh}
+#cover small{letter-spacing:.36em}
+#letter{position:relative;width:min(68svh,78vw,600px);aspect-ratio:1.64;perspective:1400px;background:linear-gradient(155deg,#b7904e,#e6c992 52%,#b0894d);box-shadow:0 18px 30px -8px #47290855,0 3px 6px #66481a44;cursor:pointer;padding:0}
+.fold,.liner,.flap,.trim{position:absolute;inset:0}
+.liner{inset:4%;background:#fff9e9;box-shadow:inset 0 0 0 1px #ccac6e}
+.fold{background:linear-gradient(30deg,#f1e1c7,#fffdf4 55%,#f1e4cd);clip-path:polygon(0 0,50% 62%,100% 0,100% 100%,0 100%)}
+.fold:after{content:'';position:absolute;inset:0;background:linear-gradient(#e9d6b7,#fff9ec);clip-path:polygon(0 100%,50% 38%,100% 100%)}
+.flap{transform-origin:top;filter:drop-shadow(0 3px 3px #744c1c52)}
+.trim,.trim:before,.trim:after{clip-path:polygon(0 0,100% 0,50% 64%);background:linear-gradient(145deg,#fffdf6,#f6e8d3)}
+.trim:before,.trim:after{content:'';position:absolute;inset:0;transform:translateY(-3%);background:linear-gradient(115deg,#a57c37,#f8dd9e,#b28845)}
+.trim:after{transform:translateY(-3.45%);background:linear-gradient(155deg,#fffbf1,#efdfc4)}
+#seal{position:absolute;width:21%;aspect-ratio:1;top:56%;left:50%;transform:translate(-50%,-50%);border-radius:48% 53% 47% 54%;background:linear-gradient(135deg,#fff1bb,#b17e32 34%,#edcc85 61%,#93652a 93%);box-shadow:inset 2px 2px 3px #fff2c5,inset -2px -3px 5px #805217,0 5px 7px #53341759;display:grid;place-items:center}
+#seal span{display:grid;place-items:center;width:85%;height:85%;border-radius:50%;box-shadow:0 1px 2px #fff1bd,inset 1px 2px 4px #84551b;border:1px solid #f2d399;color:#784c16;text-shadow:0 1px #ffedb6;white-space:nowrap;font: min(3.2svh,3.65vw,28px) Pen;text-transform:none;letter-spacing:-.06em;padding-top:9%}
+#open{padding:8px;letter-spacing:.26em}
+#open:after{content:'';display:block;margin:10px auto 0;width:9px;height:9px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg)}
+#details[hidden]{display:none}#details{position:fixed;bottom:16px;right:18px;z-index:3;background:#fffaf0ee;border:1px solid #c6a36d88;border-radius:30px;padding:10px 16px;font-size:10px}
+.cross{height:48px;width:2px;background:var(--gold);margin:0 auto 28px;position:relative}
+.cross:after{content:'';width:26px;height:2px;background:inherit;position:absolute;top:14px;left:-12px}
+#verse{background:radial-gradient(ellipse,#fffcf5,#fff9efce);padding:6vw}
+blockquote{font:italic clamp(34px,5.2vw,79px)/1.15 Book;max-width:16em}
+.rule{height:1px;width:148px;margin:32px auto;background:linear-gradient(90deg,transparent,#b99452,transparent)}
+.rule:after{content:'';display:block;margin:auto;width:8px;height:8px;transform:translateY(-4px) rotate(45deg);background:#bd9653}
+.mote{position:absolute;border-radius:50%;background:#c39949;box-shadow:0 0 9px #d6aa55;pointer-events:none}
+#portrait,footer{background:#fbf4e7;isolation:isolate;overflow:hidden}
+.photo{position:absolute;inset:-3%;background:url(portrait.webp) center 32%/cover;filter:grayscale(1) sepia(.48) blur(6px);opacity:.47;mix-blend-mode:multiply;z-index:-2}
+#portrait:before,footer:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 36%,#fff9eca8 54%,#fff9ed 84%);z-index:-1}
+#portrait .photo{right:32%;mask-image:linear-gradient(90deg,#000 65%,transparent)}
+#intro{margin-left:45%;width:55%}
+#intro h2{font-size:min(13.4svh,10vw);margin:16px auto 0}
+#intro em{display:block;font-size:.53em;line-height:1}
+#invite{padding:5vw;background:linear-gradient(#fffcf4cc,#fffcf4da),url(stationery.webp) center/cover}
+#invite p{max-width:25em;font-style:italic;font-size:clamp(21px,2.4vw,36px)}
+.pair,.events{display:flex;align-items:center;justify-content:center;gap:4vw}
+.pair h3{font-size:clamp(28px,3.4vw,58px);font-style:italic;color:var(--gold);margin-bottom:12px}
+.pair .pen{font-size:48px}
+.pair small{display:block;margin-top:10px}
+#day{min-height:100svh;padding:9svh 5vw;display:grid;place-items:center;align-content:center;background:linear-gradient(#fffaf0e6,#fffaf0ce),url(stationery.webp) center/cover}
+#day h2{margin:16px 0}
+#clock{display:flex;gap:clamp(18px,4vw,65px);margin:26px auto 40px;color:var(--gold);font-variant-numeric:tabular-nums}
+#clock span{display:block;font-size:clamp(36px,5vw,76px);line-height:1}
+#clock small{font-size:10px}
+.events{align-items:start;margin-bottom:36px}
+article{width:min(39vw,450px);border-top:1px solid #c6a36d;padding-top:24px}
+article h3{font-size:clamp(30px,3vw,48px);font-style:italic;margin:7px 0}
+.action{border:1px solid #a47a39;padding:15px 22px;margin:5px;letter-spacing:.14em;font-size:12px}
+.action:hover,.action:first-child{background:#835d28;color:white}
+footer{position:relative;min-height:100svh;display:grid;align-content:center;justify-items:center;padding:30px}
+footer .photo{background-position:50% 26%;opacity:.28}
+footer:before{background:#fff9ed99}
+footer p{max-width:18em;font-size:clamp(27px,3vw,46px);font-style:italic;margin:32px auto}
+footer a{margin-top:48px;font-size:11px;border-bottom:1px solid}
+@media(max-aspect-ratio:4/5){
+#stage{background-size:130% 100%}
+#cover{gap:6svh}
+#portrait .photo{right:-3%;bottom:20%;background-position:50% top;mask-image:linear-gradient(#000 35%,transparent 100%)}
+#portrait:before{background:linear-gradient(transparent 24%,#fff9ed70 46%,#fff9ed 90%)}
+#intro{width:100%;margin:18svh 0 0}
+#intro h2{font-size:min(11svh,21vw)}
+.cross{height:35px;margin:0 auto 18px}
+#intro .cross{position:absolute;top:6%;left:50%}
+.pair,.events{flex-direction:column;gap:18px}
+.pair{font-size:18px;gap:12px}
+.pair h3{font-size:min(8vw,4.6svh);margin:0}
+.pair .pen{font-size:32px;line-height:1}
+.pair small{margin-top:2px}
+.rule{margin:24px auto}
+article{width:85vw}
+.action{display:block}
+#details{font-size:9px;bottom:10px;right:10px}
+}
+@media(max-height:520px){.cross{display:none}.pair{font-size:15px}.pair h3{font-size:24px}.rule{margin:15px auto}#invite p{font-size:19px}#cover{gap:9px}#letter{width:56svh}#details{bottom:5px}}
+@media(prefers-reduced-motion:reduce),(max-height:560px) and (max-width:500px){
+#film,#stage{height:auto}#stage .scene{position:relative;min-height:100svh;opacity:1}#cover{padding:40px 0}#verse,#invite{padding:50px 6vw}#portrait .photo{position:absolute}
+}
+#music{position:fixed;z-index:5;top:max(10px,env(safe-area-inset-top));right:12px;min-height:42px;padding:9px 15px;background:#fffaf0ec;border:1px solid #bc985b85;border-radius:30px;color:#76501d;letter-spacing:.12em;font-size:10px}
+#music:hover{background:#fffdf7}
+#open{letter-spacing:.14em;font-size:clamp(10px,1vw,14px)}
+</style></head>
+<body>
+<audio id="song" src="music.mp3" preload="metadata" loop></audio>
+<button id="music" aria-label="Play music">♫ Play music</button>
+<a href="#day" id="details">Wedding details ↓</a>
+<main>
+<div id="film"><div id="stage">
+<header id="cover" class="scene">
+<div id="heading"><small>The wedding of</small><h1>Martin &amp; Aleena</h1></div>
+<button id="letter" aria-label="Open the wedding invitation with music"><span class="liner"></span><span class="fold"></span><span class="flap"><span class="trim"></span></span><span id="seal"><span>M&amp;A</span></span></button>
+<button id="open">Tap to open with music</button>
+</header>
+<section id="verse" class="scene"><div class="cross"></div><blockquote>“I have found the one whom my soul loves.”</blockquote><div class="rule"></div><small>Song of Solomon 3:4</small></section>
+<section id="portrait" class="scene"><div class="photo" role="img" aria-label="Martin embracing Aleena"></div>
+<div id="intro"><div class="cross"></div><small>The wedding of</small><h2>Martin <em>&amp;</em> Aleena</h2><div class="rule"></div><time datetime="2027-01-23">23 January 2027</time></div></section>
+<section id="invite" class="scene"><div class="cross"></div><p>With the grace of Almighty God and the blessings of our parents, we cordially invite you to witness and bless the Holy Matrimony of</p><div class="rule"></div>
+<div class="pair"><div><h3>Martin Mathew</h3>Son of Mathew Andrews &amp; Betty Mathew<small>Maleckal House</small></div><div class="pen">&amp;</div>
+<div><h3>Aleena Mary Thomas</h3>Daughter of Sunny M.V &amp; Pennamma Sunny<small>Maliackal House</small></div></div></section>
+</div></div>
+<section id="day" tabindex="-1">
+<small>Saturday</small><h2>23 January 2027</h2><small>Pulincunnoo · Kerala</small>
+<div id="clock" aria-label="Countdown to the wedding"></div>
+<div class="events"><article><time datetime="2027-01-23T11:30:00+05:30">11:30 AM IST</time><h3>Holy Matrimony</h3>St. Mary's Forane Church<br>Pulincunnoo</article>
+<article><time datetime="2027-01-23T13:00:00+05:30">1:00 PM IST</time><h3>Reception</h3>Parish Hall, St. Mary's Forane Church<br>Pulincunnoo</article></div>
+<div><a class="action" href="https://maps.app.goo.gl/R5UQok2iSQ8GquuE6" target="_blank" rel="noopener">Get Directions ↗</a>
+<a class="action" href="Martin-and-Aleena.ics" download>Add to Calendar ↓</a></div>
+</section></main>
+<footer><div class="photo"></div><div class="pen">M &amp; A</div><p>Your presence and prayers will be our greatest blessing.</p><small>With love, Martin &amp; Aleena</small><a href="#film">Back to the beginning ↑</a></footer>
+<script>
+const q=s=>document.querySelector(s), film=q('#film'),stage=q('#stage')
+const reduced=matchMedia('(prefers-reduced-motion:reduce),(max-height:560px) and (max-width:500px)')
+const scenes=['#cover','#verse','#portrait','#invite'].map(q)
+const dust=Array.from({length:42},(_,i)=>{
+ const dot=document.createElement('i'),d=1+i%4
+ dot.className='mote';dot.style.cssText='left:'+i*47%100+'%;top:'+i*61%100+'%;width:'+d+'px;height:'+d+'px'
+ q('#verse').append(dot);return dot
+})
+function tick(){
+ let seconds=Math.floor((Date.parse('2027-01-23T11:30:00+05:30')-Date.now())/1000)
+ q('#clock').innerHTML=seconds<=0?'With love and gratitude':[Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60].map((x,i)=>'<div><span>'+String(x).padStart(2,'0')+'</span><small>'+['Days','Hours','Minutes','Seconds'][i]+'</small></div>').join('')
+}
+tick();setInterval(tick,1000)
+let pending=false
+function paint(){
+ pending=false
+ const distance=film.offsetHeight-stage.offsetHeight
+ q('#details').hidden=q('#day').getBoundingClientRect().top<innerHeight*.82
+ if(reduced.matches)return
+ let t=Math.min(1,Math.max(0,scrollY/distance))
+ function fade(a,b,p=t){let x=Math.min(1,Math.max(0,(p-a)/(b-a)));return x*x*(3-2*x)}
+ const a=fade(.145,.232),b=fade(.365,.493),c=fade(.675,.802)
+ scenes.forEach((el,i)=>{el.style.opacity=[1-a,a,b,c][i]})
+ q('#cover').inert=t>.15
+ q('#heading').style.opacity=q('#open').style.opacity=1-fade(0,.052)
+ q('#seal').style.opacity=1-fade(.005,.05)
+ q('.flap').style.transform='rotateX('+178*fade(.04,.138)+'deg)'
+ q('#letter').style.transform='translateY('+fade(.06,.14)*9+'%) scale('+(1+fade(.115,.24)*3.8)+')'
+ q('blockquote').style.transform='scale('+(.9+.16*fade(.17,.47))+')'
+ if(t<.5) dust.forEach((e,i)=>{e.style.transform='translateY('+((.34-t)*(150+i*13))+'px)';e.style.opacity=.25+.2*Math.sin(i+50*t)})
+ q('#portrait .photo').style.transform='scale('+(1+.105*fade(.39,.78))+')'
+ q('#intro').style.opacity=fade(.44,.54)
+ q('#intro').style.transform='translateY('+(1-fade(.44,.58))*35+'px)'
+ q('#invite').style.opacity=c
+ q('.pair').style.opacity=fade(.77,.87)
+ const y=q('#clock').getBoundingClientRect().top/innerHeight
+ q('#clock').style.opacity=fade(.04,.36,1-y)
+ const f=1-q('footer').getBoundingClientRect().top/innerHeight
+ q('footer .photo').style.opacity=.42-.37*fade(.45,1,f)
+ q('footer .pen').style.opacity=fade(.24,.76,f)
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(paint)}}
+addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);reduced.addEventListener('change',()=>location.reload())
+q('#open').onclick=q('#letter').onclick=()=>reduced.matches?q('#verse').scrollIntoView():scrollTo({top:(film.offsetHeight-stage.offsetHeight)*.287,behavior:'smooth'})
+paint()
+const track=q('#song'), toggle=q('#music')
+let chosen=false
+function label(text){toggle.textContent='♫ '+text;toggle.setAttribute('aria-label',text)}
+function startMusic(){
+ if(!track.paused)return
+ if(track.error)track.load()
+ label('Pause music')
+ track.play().catch(e=>{if(e.name!=='AbortError')label('Retry music')})
+}
+track.onplaying=()=>label('Pause music')
+track.onpause=()=>label('Resume music')
+track.onerror=()=>label('Retry music')
+toggle.onclick=()=>{
+ chosen=true; q('#open').textContent='Open invitation';q('#letter').setAttribute('aria-label','Open invitation')
+ if(track.paused)startMusic()
+ else track.pause()
+}
+for(const button of [q('#letter'),q('#open')]){
+ button.addEventListener('click',()=>{
+  if(!chosen){chosen=true;startMusic()}
+ })
+}
+</script></body></html>

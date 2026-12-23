@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Martin and Aleena//Wedding//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ma230127060000@martin-aleena-230127-kr7.chatgpt.site
+DTSTAMP:20261223T190000Z
+DTSTART:20270123T060000Z
+DTEND:20270123T073000Z
+SUMMARY:Martin & Aleena - Holy Matrimony
+LOCATION:St. Mary's Forane Church\, Pulincunnoo
+URL:https://maps.app.goo.gl/R5UQok2iSQ8GquuE6
+END:VEVENT
+BEGIN:VEVENT
+UID:ma230127073000@martin-aleena-230127-kr7.chatgpt.site
+DTSTAMP:20261223T190000Z
+DTSTART:20270123T073000Z
+SUMMARY:Martin & Aleena - Reception
+LOCATION:Parish Hall\, St. Mary's Forane Church\, Pulincunnoo
+URL:https://maps.app.goo.gl/R5UQok2iSQ8GquuE6
+END:VEVENT
+END:VCALENDAR
