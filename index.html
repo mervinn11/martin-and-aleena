@@ -99,7 +99,7 @@ article{width:85vw}
 #open{letter-spacing:.14em;font-size:clamp(10px,1vw,14px)}
 </style></head>
 <body>
-<audio id="song" src="music.mp3" preload="metadata" loop></audio>
+<audio id="song" src="music.mp3" preload="auto" loop></audio>
 <button id="music" aria-label="Play music">♫ Play music</button>
 <a href="#day" id="details">Wedding details ↓</a>
 <main>
@@ -107,7 +107,7 @@ article{width:85vw}
 <header id="cover" class="scene">
 <div id="heading"><small>The wedding of</small><h1>Martin &amp; Aleena</h1></div>
 <button id="letter" aria-label="Open the wedding invitation with music"><span class="liner"></span><span class="fold"></span><span class="flap"><span class="trim"></span></span><span id="seal"><span>M&amp;A</span></span></button>
-<button id="open">Tap to open with music</button>
+<button id="open">Tap to open</button>
 </header>
 <section id="verse" class="scene"><div class="cross"></div><blockquote>“I have found the one whom my soul loves.”</blockquote><div class="rule"></div><small>Song of Solomon 3:4</small></section>
 <section id="portrait" class="scene"><div class="photo" role="img" aria-label="Martin embracing Aleena"></div>
@@ -172,25 +172,40 @@ addEventListener('scroll',schedule,{passive:true});addEventListener('resize',sch
 q('#open').onclick=q('#letter').onclick=()=>reduced.matches?q('#verse').scrollIntoView():scrollTo({top:(film.offsetHeight-stage.offsetHeight)*.287,behavior:'smooth'})
 paint()
 const track=q('#song'), toggle=q('#music')
-let chosen=false
-function label(text){toggle.textContent='♫ '+text;toggle.setAttribute('aria-label',text)}
-function startMusic(){
+let automatic=true, attempt=0
+function showMusic(text, blocked=false){
+ toggle.textContent='♫ '+text
+ toggle.setAttribute('aria-label',text)
+ q('#open').textContent=blocked?'Tap to open with music':'Tap to open'
+ q('#letter').setAttribute('aria-label',blocked?'Open invitation with music':'Open invitation')
+}
+async function startMusic(){
  if(!track.paused)return
+ const current=++attempt
  if(track.error)track.load()
- label('Pause music')
- track.play().catch(e=>{if(e.name!=='AbortError')label('Retry music')})
+ try{
+  await track.play()
+  if(current===attempt&&!track.paused)showMusic('Pause music')
+ }catch(error){
+  if(current!==attempt)return
+  showMusic(error.name==='NotAllowedError'?'Play music':'Retry music',automatic)
+ }
 }
-track.onplaying=()=>label('Pause music')
-track.onpause=()=>label('Resume music')
-track.onerror=()=>label('Retry music')
+track.onplay=()=>{if(!track.paused)showMusic('Pause music')}
+track.onplaying=()=>{if(!track.paused){automatic=false;showMusic('Pause music')}}
+track.onpause=()=>{if(track.paused)showMusic('Resume music')}
+track.onerror=()=>showMusic('Retry music')
 toggle.onclick=()=>{
- chosen=true; q('#open').textContent='Open invitation';q('#letter').setAttribute('aria-label','Open invitation')
+ automatic=false
  if(track.paused)startMusic()
- else track.pause()
+ else {attempt++;track.pause();showMusic('Resume music')}
 }
-for(const button of [q('#letter'),q('#open')]){
- button.addEventListener('click',()=>{
-  if(!chosen){chosen=true;startMusic()}
- })
+function firstGesture(e){
+ if(automatic && !toggle.contains(e.target) && track.paused)startMusic()
 }
+document.addEventListener('click',firstGesture,true)
+document.addEventListener('keydown',e=>{
+ if(['Enter',' ','ArrowDown','PageDown'].includes(e.key))firstGesture(e)
+},true)
+startMusic()
 </script></body></html>
