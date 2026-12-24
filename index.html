@@ -141,13 +141,27 @@ article h3{font-size:3.7svh;margin:.4svh auto}
 #film,#stage{height:auto}#stage .scene{position:relative;min-height:100svh;opacity:1;pointer-events:auto}
 #progress{display:none}#day,#invite,footer.scene{padding:55px 12px}
 }
+
+#closing{display:none}
+.snap{display:none}
+html.guided{scroll-snap-type:y mandatory}
+.guided #film{position:relative;height:calc(500svh + 100dvh)}
+.guided .snap{display:block;position:absolute;left:0;width:100%;height:1px;top:calc(var(--n)*100svh);pointer-events:none;scroll-snap-align:start;scroll-snap-stop:always}
+.guided #stage{position:fixed;inset:0}
+.guided #closing:not([hidden]){display:block;position:fixed;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:4;background:#fffbf0ee;border:1px solid #bf9949aa;border-radius:32px;font-size:10px;padding:12px 15px;white-space:nowrap}
+footer .photo{z-index:0;mix-blend-mode:normal;opacity:.55}
+footer:before{z-index:1}
+#thanks{position:relative;z-index:2}
+#music{touch-action:manipulation}
+@media(max-height:760px){.guided #day{padding:42px 8px 46px}.guided #day h2{margin:4px auto;font-size:min(9vw,6vh)}.guided #clock{margin:6px auto}.guided .events{margin-bottom:6px;gap:8px}.guided article{padding-top:5px}.guided .action{padding:8px 14px}}
 </style><link rel="preload" href="sunset.jpg" as="image"><link rel="preload" href="portrait.webp" as="image"></head>
 <body><div id="progress"></div>
-<audio id="song" src="music.mp3?v=a8b14854" preload="auto" loop></audio>
+<audio id="song" src="music.mp3?v=557237c0" preload="auto" loop></audio>
 <button id="music" aria-label="Play music">♫ Play music</button>
+<button id="closing" hidden>Closing blessing ↓</button>
 <a href="#day" id="details">Wedding details ↓</a>
 <main>
-<div id="film"><div id="stage">
+<div id="film"><i aria-hidden="true" class="snap" style="--n:0"></i><i aria-hidden="true" class="snap" style="--n:1"></i><i aria-hidden="true" class="snap" style="--n:2"></i><i aria-hidden="true" class="snap" style="--n:3"></i><i aria-hidden="true" class="snap" style="--n:4"></i><i aria-hidden="true" class="snap" style="--n:5"></i><div id="stage">
 <header id="cover" class="scene">
 <div id="heading"><small>The wedding of</small><h1>Martin &amp; Aleena</h1></div>
 <button id="letter" aria-label="Open the wedding invitation with music"><span class="liner"></span><span class="fold"></span><span class="flap"><span class="trim"></span></span><span id="seal"><span>M&amp;A</span></span></button>
@@ -167,7 +181,7 @@ article h3{font-size:3.7svh;margin:.4svh auto}
 <div><a class="action" href="https://maps.app.goo.gl/R5UQok2iSQ8GquuE6" target="_blank" rel="noopener">Get Directions ↗</a>
 <a class="action" href="Martin-and-Aleena.ics" download>Add to Calendar ↓</a></div>
 </section>
-<footer class="scene"><div class="photo" role="img" aria-label="Martin and Aleena at sunset by the sea"></div><div id="thanks"><div class="pen">M &amp; A</div><p>Your presence and prayers will be our greatest blessing.</p><small>With love, Martin &amp; Aleena</small><a href="#film">Back to the beginning ↑</a></div></footer></div></div></main>
+<footer class="scene" id="blessing"><div class="photo" role="img" aria-label="Martin and Aleena at sunset by the sea"></div><div id="thanks"><div class="pen">M &amp; A</div><p>Your presence and prayers will be our greatest blessing.</p><small>With love, Martin &amp; Aleena</small><a href="#film">Back to the beginning ↑</a></div></footer></div></div></main>
 <script>
 const q=s=>document.querySelector(s), film=q('#film'),stage=q('#stage')
 const reduced=matchMedia('(prefers-reduced-motion:reduce),(max-height:560px) and (max-width:500px),(max-height:430px)')
@@ -183,16 +197,22 @@ function tick(){
 }
 tick();setInterval(tick,1000)
 const layers=Array.from(document.querySelectorAll('#stage .scene'))
+document.documentElement.classList.toggle('guided',!reduced.matches)
 let span=Math.max(1,film.offsetHeight-stage.offsetHeight)
 const dims=()=>span
 const clamp=x=>Math.max(0,Math.min(1,x))
 const el=(s)=>document.querySelector(s)
-let current=clamp(scrollY/dims()), running=false,last=0
+const stops=[0,.193,.38,.558,.738,1]
+function progress(){
+ const n=clamp(scrollY/dims())*5, i=Math.min(4,Math.floor(n))
+ return stops[i]+(stops[i+1]-stops[i])*(n-i)
+}
+let current=progress(), running=false,last=0
 function paint(t){
  const f=(a,b)=>{let x=clamp((t-a)/(b-a));return x*x*(3-2*x)}
  const move=(sel,y,s=1,x=0)=>{el(sel).style.transform='translate3d('+x+'px,'+y+'px,0) scale('+s+')'}
  const alpha=(sel,n)=>el(sel).style.opacity=n
- const fades=[1,f(.087,.155),f(.233,.326),f(.425,.509),f(.605,.685),f(.798,.885),0]
+ const fades=[1,f(.087,.155),f(.233,.326),f(.425,.509),f(.605,.685),f(.785,.871),0]
  layers.forEach((layer,i)=>{
   const a=fades[i],out=fades[i+1]
   layer.style.visibility=a===0||out===1?"hidden":"visible"
@@ -201,7 +221,8 @@ function paint(t){
   if(layer.inert!==locked)layer.inert=locked
   layer.style.pointerEvents=layer.inert?'none':'auto'
  })
- q('#details').hidden=t>.64&&t<.856
+ q('#details').hidden=t>.64&&t<.90
+ q('#closing').hidden=t<.695||t>.785
  q('#progress').style.transform='scaleX('+t+')'
  if(t<.16){
   const lift=f(.018,.052),z=f(.063,.158)
@@ -238,45 +259,63 @@ function paint(t){
   alpha('#clock',f(.642,.692)*(1-f(.787,.856)));move('.events',28*(1-f(.64,.70))-22*f(.78,.86))
   alpha('.events',f(.636,.70)*(1-f(.785,.855)))
  }
- if(t>.79){
+ if(t>.78){
   const r=f(.79,1)
   move('footer .photo',-12+24*r,1.17-.14*r,16-23*r)
-  alpha('#thanks',f(.865,.94));move('#thanks',45*(1-f(.865,.965)))
-  alpha('#thanks small',f(.914,.974))
+  alpha('#thanks',f(.834,.903));move('#thanks',45*(1-f(.834,.925)))
+  alpha('#thanks small',f(.88,.93))
  }
 }
 function m(i,r){return Math.sin(i*4+r*3)*25}
 function step(now){
+ if(reduced.matches){running=false;last=0;return}
  const dt=last?Math.min(64,now-last):16;last=now
- const target=clamp(scrollY/dims())
+ const target=progress()
  const gap=target-current
- const smoothing=Math.min(145,62+Math.abs(gap)*1250)
- current+=gap*(1-Math.exp(-dt/smoothing))
+ const limit=dt*.000166
+ const delta=gap*(1-Math.exp(-dt/107))
+ current+=Math.max(-limit,Math.min(limit,delta))
  if(Math.abs(target-current)<.00008)current=target
  paint(current)
  running=current!==target
  if(running)requestAnimationFrame(step);else last=0
 }
 function schedule(){if(!running&&!reduced.matches){running=true;requestAnimationFrame(step)}}
-function jump(t){scrollTo({top:dims()*t,behavior:'smooth'})}
-q('#open').onclick=q('#letter').onclick=()=>reduced.matches?q('#verse').scrollIntoView():jump(.193)
-q('#details').onclick=e=>{if(!reduced.matches){e.preventDefault();jump(.733)}}
+function jump(i){
+ scrollTo({top:Math.round(dims()*i/5),behavior:'instant'})
+ if(Math.abs(stops[i]-current)>.30)current=stops[i]
+ schedule()
+}
+q('#closing').onclick=()=>jump(5)
+q('#open').onclick=q('#letter').onclick=()=>reduced.matches?q('#verse').scrollIntoView():jump(1)
+q('#details').onclick=e=>{if(!reduced.matches){e.preventDefault();jump(4)}}
 q('#thanks a').onclick=e=>{if(!reduced.matches){e.preventDefault();jump(0)}}
 addEventListener('scroll',schedule,{passive:true});addEventListener('resize',()=>{span=Math.max(1,film.offsetHeight-stage.offsetHeight);schedule()})
-reduced.addEventListener('change',()=>location.reload())
+reduced.addEventListener('change',()=>{
+ document.documentElement.classList.toggle('guided',!reduced.matches)
+ span=Math.max(1,film.offsetHeight-stage.offsetHeight)
+ if(reduced.matches){
+  layers.forEach(l=>{l.inert=false;l.removeAttribute('style');l.querySelectorAll('[style]:not(.mote)').forEach(e=>e.removeAttribute('style'))})
+  q('#details').hidden=false
+ }else schedule()
+})
 if(!reduced.matches)paint(current)
 const track=q('#song'), toggle=q('#music')
 let automatic=true, attempt=0
 function showMusic(text, blocked=false){
  toggle.textContent='♫ '+text
  toggle.setAttribute('aria-label',text)
- q('#open').textContent=blocked?'Scroll or tap to open':'Scroll to open'
+ q('#open').textContent=blocked?'Tap to open with music':'Scroll to open'
  q('#letter').setAttribute('aria-label',blocked?'Open invitation with music':'Open invitation')
 }
 async function startMusic(){
  if(!track.paused)return
  const current=++attempt
- if(track.error)track.load()
+ if(track.error){
+  track.src='music.mp3?v=557237c0&retry='+Date.now()
+  track.load()
+ }
+ track.muted=false
  try{
   await track.play()
   if(current===attempt&&!track.paused)showMusic('Pause music')
@@ -297,6 +336,8 @@ toggle.onclick=()=>{
 function firstGesture(e){
  if(automatic && !toggle.contains(e.target) && track.paused)startMusic()
 }
+document.addEventListener('touchend',firstGesture,{capture:true,passive:true})
+document.addEventListener('pointerdown',firstGesture,{capture:true,passive:true})
 document.addEventListener('click',firstGesture,true)
 document.addEventListener('keydown',e=>{
  if(['Enter',' ','ArrowDown','PageDown'].includes(e.key))firstGesture(e)
