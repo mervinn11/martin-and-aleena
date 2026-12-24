@@ -143,10 +143,7 @@ article h3{font-size:3.7svh;margin:.4svh auto}
 }
 
 #closing{display:none}
-.snap{display:none}
-html.guided{scroll-snap-type:y mandatory}
-.guided #film{position:relative;height:calc(500svh + 100dvh)}
-.guided .snap{display:block;position:absolute;left:0;width:100%;height:1px;top:calc(var(--n)*100svh);pointer-events:none;scroll-snap-align:start;scroll-snap-stop:always}
+.guided #film{position:relative;height:calc(760svh + 100dvh)}
 .guided #stage{position:fixed;inset:0}
 .guided #closing:not([hidden]){display:block;position:fixed;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:4;background:#fffbf0ee;border:1px solid #bf9949aa;border-radius:32px;font-size:10px;padding:12px 15px;white-space:nowrap}
 footer .photo{z-index:0;mix-blend-mode:normal;opacity:.55}
@@ -161,7 +158,7 @@ footer:before{z-index:1}
 <button id="closing" hidden>Closing blessing ↓</button>
 <a href="#day" id="details">Wedding details ↓</a>
 <main>
-<div id="film"><i aria-hidden="true" class="snap" style="--n:0"></i><i aria-hidden="true" class="snap" style="--n:1"></i><i aria-hidden="true" class="snap" style="--n:2"></i><i aria-hidden="true" class="snap" style="--n:3"></i><i aria-hidden="true" class="snap" style="--n:4"></i><i aria-hidden="true" class="snap" style="--n:5"></i><div id="stage">
+<div id="film"><div id="stage">
 <header id="cover" class="scene">
 <div id="heading"><small>The wedding of</small><h1>Martin &amp; Aleena</h1></div>
 <button id="letter" aria-label="Open the wedding invitation with music"><span class="liner"></span><span class="fold"></span><span class="flap"><span class="trim"></span></span><span id="seal"><span>M&amp;A</span></span></button>
@@ -203,10 +200,7 @@ const dims=()=>span
 const clamp=x=>Math.max(0,Math.min(1,x))
 const el=(s)=>document.querySelector(s)
 const stops=[0,.193,.38,.558,.738,1]
-function progress(){
- const n=clamp(scrollY/dims())*5, i=Math.min(4,Math.floor(n))
- return stops[i]+(stops[i+1]-stops[i])*(n-i)
-}
+function progress(){return clamp(scrollY/dims())}
 let current=progress(), running=false,last=0
 function paint(t){
  const f=(a,b)=>{let x=clamp((t-a)/(b-a));return x*x*(3-2*x)}
@@ -250,13 +244,13 @@ function paint(t){
   let r=f(.423,.685)
   alpha('#invite p',f(.453,.507)*(1-f(.589,.652)))
   move('#invite p',26-44*r,.97+.07*r)
-  alpha('.pair',f(.484,.542)*(1-f(.592,.655)));move('.pair',35*(1-f(.48,.552))-22*f(.6,.665))
+  alpha('.pair',f(.484,.542)*(1-f(.592,.655)));move('.pair',35*(1-f(.48,.552))-22*f(.6,.665)+6-12*r)
  }
  if(t>.6&&t<.89){
   const d=f(.605,.885)
   move('#day h2',22-38*d,.96+.08*d)
   for(const item of q('#day').children)item.style.opacity=f(.635,.69)*(1-f(.787,.856))
-  alpha('#clock',f(.642,.692)*(1-f(.787,.856)));move('.events',28*(1-f(.64,.70))-22*f(.78,.86))
+  alpha('#clock',f(.642,.692)*(1-f(.787,.856)));move('.events',28*(1-f(.64,.70))-22*f(.78,.86)+6-12*d)
   alpha('.events',f(.636,.70)*(1-f(.785,.855)))
  }
  if(t>.78){
@@ -272,9 +266,9 @@ function step(now){
  const dt=last?Math.min(64,now-last):16;last=now
  const target=progress()
  const gap=target-current
- const limit=dt*.000166
- const delta=gap*(1-Math.exp(-dt/107))
- current+=Math.max(-limit,Math.min(limit,delta))
+ const limit=dt*.000128
+ const delta=gap*(1-Math.exp(-dt/76))
+ current+=limit*Math.tanh(delta/limit)
  if(Math.abs(target-current)<.00008)current=target
  paint(current)
  running=current!==target
@@ -282,7 +276,7 @@ function step(now){
 }
 function schedule(){if(!running&&!reduced.matches){running=true;requestAnimationFrame(step)}}
 function jump(i){
- scrollTo({top:Math.round(dims()*i/5),behavior:'instant'})
+ scrollTo({top:Math.round(dims()*stops[i]),behavior:'instant'})
  if(Math.abs(stops[i]-current)>.30)current=stops[i]
  schedule()
 }
