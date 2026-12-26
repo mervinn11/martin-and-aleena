@@ -150,10 +150,8 @@ footer:before{z-index:1}
 #thanks{position:relative;z-index:2}
 #music{touch-action:manipulation}
 @media(max-height:760px){.guided #day{padding:42px 8px 46px}.guided #day h2{margin:4px auto;font-size:min(9vw,6vh)}.guided #clock{margin:6px auto}.guided .events{margin-bottom:6px;gap:8px}.guided article{padding-top:5px}.guided .action{padding:8px 14px}}
-/* Keep the first swipe available as a sound-enabling gesture. */
-@supports (touch-action:pan-x pinch-zoom){
- .guided #cover.swipe{touch-action:pan-x pinch-zoom}
-}
+#cover.waiting{cursor:pointer}
+#cover.waiting #open:after{visibility:hidden}
 </style><link rel="preload" href="sunset.jpg" as="image"><link rel="preload" href="portrait.webp" as="image"></head>
 <body><div id="progress"></div>
 <audio id="song" src="music.mp3?v=557237c0" preload="auto" loop></audio>
@@ -162,10 +160,10 @@ footer:before{z-index:1}
 <a href="#day" id="details">Wedding details ↓</a>
 <main>
 <div id="film"><div id="stage">
-<header id="cover" class="scene">
+<header id="cover" class="scene waiting">
 <div id="heading"><small>The wedding of</small><h1>Martin &amp; Aleena</h1></div>
-<button id="letter" aria-label="Open the wedding invitation with music"><span class="liner"></span><span class="fold"></span><span class="flap"><span class="trim"></span></span><span id="seal"><span>M&amp;A</span></span></button>
-<button id="open">Scroll to open</button>
+<button id="letter" aria-label="Touch to begin with music"><span class="liner"></span><span class="fold"></span><span class="flap"><span class="trim"></span></span><span id="seal"><span>M&amp;A</span></span></button>
+<button id="open">Touch to Begin</button>
 </header>
 <section id="verse" class="scene"><div class="cross"></div><blockquote>“I have found the one whom my soul loves.”</blockquote><div class="rule"></div><small>Song of Solomon 3:4</small></section>
 <section id="portrait" class="scene"><div class="photo" role="img" aria-label="Martin embracing Aleena"></div>
@@ -284,11 +282,6 @@ function jump(i){
  schedule()
 }
 q('#closing').onclick=()=>jump(5)
-q('#open').onclick=q('#letter').onclick=e=>{
- if(automatic && track.paused)startMusic()
- // Preserve keyboard and assistive navigation without advancing on tap.
- if(e.detail===0)reduced.matches?q('#verse').scrollIntoView():jump(1)
-}
 q('#details').onclick=e=>{if(!reduced.matches){e.preventDefault();jump(4)}}
 q('#thanks a').onclick=e=>{if(!reduced.matches){e.preventDefault();jump(0)}}
 addEventListener('scroll',schedule,{passive:true});addEventListener('resize',()=>{span=Math.max(1,film.offsetHeight-stage.offsetHeight);schedule()})
@@ -303,11 +296,13 @@ reduced.addEventListener('change',()=>{
 if(!reduced.matches)paint(current)
 const track=q('#song'), toggle=q('#music')
 const cover=q('#cover')
-let automatic=true, attempt=0
+let begun=false, attempt=0
 function showMusic(text){
  toggle.textContent='♫ '+text
  toggle.setAttribute('aria-label',text)
- q('#letter').setAttribute('aria-label',automatic && track.paused?'Start music, then scroll to open':'Scroll to open invitation')
+ q('#open').textContent=begun?'Scroll to Continue':'Touch to Begin'
+ q('#letter').setAttribute('aria-label',begun?'Open invitation':'Touch to begin with music')
+ cover.classList.toggle('waiting',!begun)
 }
 async function startMusic(){
  if(!track.paused)return
@@ -326,59 +321,19 @@ async function startMusic(){
  }
 }
 track.onplay=()=>{if(!track.paused)showMusic('Pause music')}
-track.onplaying=()=>{if(!track.paused){automatic=false;cover.classList.remove('swipe');showMusic('Pause music')}}
+track.onplaying=()=>{if(!track.paused){begun=true;showMusic('Pause music')}}
 track.onpause=()=>{if(track.paused)showMusic('Resume music')}
 track.onerror=()=>showMusic('Retry music')
 toggle.onclick=()=>{
- automatic=false
- cover.classList.remove('swipe')
  if(track.paused)startMusic()
  else {attempt++;track.pause();showMusic('Resume music')}
 }
-function firstGesture(e){
- if(automatic && !toggle.contains(e.target) && track.paused)startMusic()
-}
-// A normal native pan can cancel pointerup before sound is allowed.
-let drag=null
-if(typeof PointerEvent!=='undefined' && CSS.supports('touch-action','pan-x pinch-zoom')){
- cover.classList.add('swipe')
- cover.addEventListener('pointerdown',e=>{
-  if(e.pointerType!=='touch'||!automatic||reduced.matches||!cover.classList.contains('swipe'))return
-  if(!e.isPrimary){drag=null;return}
-  drag={id:e.pointerId,y:e.clientY,top:scrollY}
- })
- document.addEventListener('pointermove',e=>{
-  if(!drag||e.pointerId!==drag.id)return
-  const dy=drag.y-e.clientY
-  if(Math.abs(dy)>4 || drag.moved){
-   drag.moved=true
-   scrollTo({top:Math.max(0,drag.top+dy*1.65),behavior:'instant'})
-  }
- },{passive:true,capture:true})
- document.addEventListener('pointercancel',()=>{drag=null},true)
-}
-document.addEventListener('pointerup',e=>{
- if(drag&&drag.id===e.pointerId){
-  if(drag.moved)cover.classList.remove('swipe')
-  drag=null
+cover.onclick=e=>{
+ if(!begun){
+  startMusic()
+  return
  }
- firstGesture(e)
-},true)
-let lastTry=-Infinity
-function tryOnScroll(e){
- const now=Date.now()
- if(!automatic||!track.paused||now-lastTry<1000)return
- lastTry=now
- firstGesture(e)
+ if(e.detail===0)reduced.matches?q('#verse').scrollIntoView():jump(1)
 }
-document.addEventListener('wheel',tryOnScroll,{passive:true})
-document.addEventListener('scroll',tryOnScroll,{passive:true})
-document.addEventListener('touchend',firstGesture,{capture:true,passive:true})
-document.addEventListener('pointerdown',firstGesture,{capture:true,passive:true})
-document.addEventListener('click',firstGesture,true)
-document.addEventListener('keydown',e=>{
- if(['Enter',' ','ArrowDown','PageDown'].includes(e.key))firstGesture(e)
-},true)
-startMusic()
 </script></body></html>
 
